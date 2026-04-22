@@ -1,0 +1,67 @@
+{
+  "status": "success",
+  "data": [
+    {
+      "id": 1,
+      "name": "Ibrahim Musa",
+      "email": "ibrahim.musa@example.com",
+      "role": "Frontend Developer",
+      "location": "Abuja",
+      "isActive": true,
+      "skills": ["HTML", "CSS", "JavaScript", "React"],
+      "projects": [
+        {
+          "title": "Portfolio Website",
+          "completed": true
+        },
+        {
+          "title": "E-commerce UI",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Zainab Bello",
+      "email": "zainab.bello@example.com",
+      "role": "Backend Developer",
+      "location": "Lagos",
+      "isActive": true,
+      "skills": ["Node.js", "Express", "MongoDB"],
+      "projects": [
+        {
+          "title": "REST API",
+          "completed": true
+        },
+        {
+          "title": "Authentication System",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "David Okeke",
+      "email": "david.okeke@example.com",
+      "role": "Full Stack Developer",
+      "location": "Enugu",
+      "isActive": false,
+      "skills": ["React", "Node.js", "PostgreSQL"],
+      "projects": [
+        {
+          "title": "Blog Platform",
+          "completed": true
+        },
+        {
+          "title": "Chat App",
+          "completed": false
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "totalUsers": 3,
+    "page": 1,
+    "limit": 10
+  }
+}

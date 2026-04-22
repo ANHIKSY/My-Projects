@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Forms - Style Validation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .star {
+            color: #d93025;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            color: #202124;
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .form-header p {
+            color: #80868b;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e8eaed;
+            border-radius: 2px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            animation: fadeIn 0.4s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .form-group:nth-child(2) { animation-delay: 0.1s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.5s; }
+        .form-group:nth-child(5) { animation-delay: 0.7s; }
+
+        label {
+            display: block;
+            color: #202124;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            transition: color 0.2s;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: all 0.2s;
+            color: #202124;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input.valid,
+        textarea.valid {
+            border-color: #34a853;
+            background-color: #f1f8f5;
+        }
+
+        input.invalid,
+        textarea.invalid {
+            border-color: #d93025;
+            background-color: #fdf7f7;
+        }
+
+        .check-icon,
+        .error-icon {
+            position: absolute;
+            right: 12px;
+            font-size: 18px;
+            display: none;
+        }
+
+        .check-icon {
+            color: #34a853;
+        }
+
+        .error-icon {
+            color: #d93025;
+        }
+
+        input.valid ~ .check-icon,
+        textarea.valid ~ .check-icon {
+            display: block;
+            animation: scaleIn 0.3s ease;
+        }
+
+        input.invalid ~ .error-icon,
+        textarea.invalid ~ .error-icon {
+            display: block;
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .error-message {
+            color: #d93025;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            animation: slideDown 0.2s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .form-group.has-error label {
+            color: #d93025;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .reset-btn {
+            background: #f8f9fa;
+            color: #3c4043;
+            border: 1px solid #dadce0;
+        }
+
+        .reset-btn:hover {
+            background: #f8f9fa;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+
+        .success-message {
+            display: none;
+            padding: 16px;
+            background: #f1f8f5;
+            border-left: 4px solid #34a853;
+            border-radius: 4px;
+            color: #137333;
+            margin-bottom: 20px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .required-note {
+            color: #80868b;
+            font-size: 12px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .char-count {
+            font-size: 12px;
+            color: #80868b;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 24px;
+            }
+
+            .form-header h1 {
+                font-size: 22px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you. Please fill out this form.</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <form id="myForm" novalidate>
+            <div class="form-group">
+                <label for="fullname">Full Name <span class="star">*</span></label>
+                <div class="input-wrapper">
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                    <span class="check-icon">✓</span>
+                    <span class="error-icon">✕</span>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address <span class="star">*</span></label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    <span class="check-icon">✓</span>
+                    <span class="error-icon">✕</span>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <div class="input-wrapper">
+                    <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890">
+                    <span class="check-icon">✓</span>
+                    <span class="error-icon">✕</span>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject <span class="star">*</span></label>
+                <div class="input-wrapper">
+                    <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+                    <span class="check-icon">✓</span>
+                    <span class="error-icon">✕</span>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message <span class="star">*</span></label>
+                <div class="input-wrapper">
+                    <textarea id="message" name="message" placeholder="Please tell us more..." maxlength="500" required></textarea>
+                    <span class="check-icon">✓</span>
+                    <span class="error-icon">✕</span>
+                </div>
+                <div class="char-count"><span id="charCount">0</span>/500</div>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✓ Your form has been submitted successfully!
+            </div>
+
+            <div class="button-group">
+                <button type="reset" class="reset-btn">Clear</button>
+                <button type="submit" class="submit-btn">Submit</button>
+            </div>
+
+            <div class="required-note">* Required fields</div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('myForm');
+        const progressFill = document.querySelector('.progress-fill');
+        const successMessage = document.getElementById('successMessage');
+
+        // Validation rules
+        const validationRules = {
+            fullname: {
+                required: true,
+                minLength: 2,
+                pattern: /^[a-zA-Z\s'-]+$/,
+                messages: {
+                    required: 'Full name is required',
+                    minLength: 'Name must be at least 2 characters',
+                    pattern: 'Name can only contain letters, spaces, hyphens, and apostrophes'
+                }
+            },
+            email: {
+                required: true,
+                pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                messages: {
+                    required: 'Email is required',
+                    pattern: 'Please enter a valid email address'
+                }
+            },
+            phone: {
+                pattern: /^[\d\s\-\(\)]+$/,
+                messages: {
+                    pattern: 'Please enter a valid phone number'
+                }
+            },
+            subject: {
+                required: true,
+                minLength: 3,
+                messages: {
+                    required: 'Subject is required',
+                    minLength: 'Subject must be at least 3 characters'
+                }
+            },
+            message: {
+                required: true,
+                minLength: 10,
+                messages: {
+                    required: 'Message is required',
+                    minLength: 'Message must be at least 10 characters'
+                }
+            }
+        };
+
+        // Validate individual field
+        function validateField(input) {
+            const fieldName = input.name;
+            const value = input.value.trim();
+            const rules = validationRules[fieldName];
+            
+            if (!rules) return true;
+
+            const group = input.closest('.form-group');
+            const errorDiv = group.querySelector('.error-message');
+
+            // Reset validation state
+            input.classList.remove('valid', 'invalid');
+            group.classList.remove('has-error');
+            errorDiv.classList.remove('show');
+            errorDiv.textContent = '';
+
+            // Check required
+            if (rules.required && !value) {
+                input.classList.add('invalid');
+                group.classList.add('has-error');
+                errorDiv.textContent = rules.messages.required;
+                errorDiv.classList.add('show');
+                return false;
+            }
+
+            // Skip validation for empty optional fields
+            if (!rules.required && !value) {
+                return true;
+            }
+
+            // Check minLength
+            if (rules.minLength && value.length < rules.minLength) {
+                input.classList.add('invalid');
+                group.classList.add('has-error');
+                errorDiv.textContent = rules.messages.minLength;
+                errorDiv.classList.add('show');
+                return false;
+            }
+
+            // Check pattern
+            if (rules.pattern && value && !rules.pattern.test(value)) {
+                input.classList.add('invalid');
+                group.classList.add('has-error');
+                errorDiv.textContent = rules.messages.pattern;
+                errorDiv.classList.add('show');
+                return false;
+            }
+
+            // Field is valid
+            input.classList.add('valid');
+            return true;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const inputs = form.querySelectorAll('input[required], textarea[required]');
+            const validInputs = form.querySelectorAll('input.valid, textarea.valid');
+            const progress = (validInputs.length / inputs.length) * 100;
+            progressFill.style.width = progress + '%';
+        }
+
+        // Real-time validation
+        form.querySelectorAll('input, textarea').forEach(input => {
+            input.addEventListener('blur', () => {
+                validateField(input);
+                updateProgress();
+            });
+
+            input.addEventListener('input', () => {
+                if (input.classList.contains('valid')) {
+                    validateField(input);
+                    updateProgress();
+                }
+
+                // Update character count for textarea
+                if (input.id === 'message') {
+                    document.getElementById('charCount').textContent = input.value.length;
+                }
+            });
+        });
+
+        // Form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate all fields
+            let isValid = true;
+            form.querySelectorAll('input, textarea').forEach(input => {
+                if (!validateField(input)) {
+                    isValid = false;
+                }
+            });
+
+            if (isValid) {
+                // Show success message
+                successMessage.classList.add('show');
+                progressFill.style.width = '100%';
+
+                // Log form data
+                const formData = new FormData(form);
+                console.log('Form submitted:', Object.fromEntries(formData));
+
+                // Reset form after 2 seconds
+                setTimeout(() => {
+                    form.reset();
+                    successMessage.classList.remove('show');
+                    form.querySelectorAll('input, textarea').forEach(input => {
+                        input.classList.remove('valid', 'invalid');
+                    });
+                    progressFill.style.width = '0%';
+                    document.getElementById('charCount').textContent = '0';
+                }, 2000);
+            }
+        });
+
+        // Reset form
+        form.addEventListener('reset', () => {
+            setTimeout(() => {
+                form.querySelectorAll('input, textarea').forEach(input => {
+                    input.classList.remove('valid', 'invalid');
+                    input.closest('.form-group').classList.remove('has-error');
+                    const errorDiv = input.closest('.form-group').querySelector('.error-message');
+                    errorDiv.classList.remove('show');
+                });
+                progressFill.style.width = '0%';
+                document.getElementById('charCount').textContent = '0';
+                successMessage.classList.remove('show');
+            }, 0);
+        });
+    </script>
+</body>
+</html>
